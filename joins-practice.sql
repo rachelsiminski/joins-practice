@@ -19,7 +19,13 @@ WHERE UnitPrice > 75
 ORDER BY ProductName;
 -- 3. List the product id, product name, unit price, category name, and supplier name 
 -- of every product.  Order by product name. 
-
+SELECT ProductID, ProductName, UnitPrice, categories.CategoryName, suppliers.CompanyName
+FROM products
+INNER JOIN categories
+    ON products.CategoryID = categories.CategoryID
+INNER JOIN suppliers
+    ON products.SupplierID = suppliers.SupplierID
+ORDER BY ProductName;
 
 -- 4. What is the product name(s) and categories of the most expensive products?  
 -- HINT:  Find the max price in a subquery and then use that in your more complex 
@@ -27,6 +33,11 @@ ORDER BY ProductName;
 
 -- 5. List the order id, ship name, ship address, and shipping company name of every 
 -- order that shipped to Germany. 
+SELECT OrderID, ShipName, ShipAddress, shippers.CompanyName
+FROM orders
+INNER JOIN shippers
+    on orders.ShipVia = shippers.ShipperID
+WHERE ShipCountry = "Germany";
 
 -- 6. List the order id, order date, ship name, ship address of all orders that ordered 
 -- "Sasquatch Ale"
